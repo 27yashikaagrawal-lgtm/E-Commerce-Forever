@@ -29,8 +29,8 @@ const productSchema = new mongoose.Schema({
         type:Array,
         required:true,
     },
-    bestSeller:{
-        type:Boolean
+    bestseller:{
+        type:Boolean,
     },
     date:{
         type:Number,
