@@ -6,6 +6,7 @@ import Login from './pages/Login.jsx'
 import PlaceOrder from './pages/PlaceOrder.jsx'
 import Orders from './pages/Orders.jsx'
 import Collection from './pages/Collection.jsx'
+import Verify from './pages/verify.jsx'
 import Contact from './pages/Contact.jsx'
 import About from './pages/About.jsx'
 import Product from './pages/Product.jsx'
@@ -30,6 +31,7 @@ const App = () => {
         <Route path='/contact' element={<Contact />}></Route>
         <Route path='/about' element={<About />}></Route>
         <Route path='/product/:productId' element={<Product/>}></Route>
+        <Route path='/verify' element={<Verify/>}></Route>
       </Routes>
       <Footer/>
     </div>

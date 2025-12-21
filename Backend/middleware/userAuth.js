@@ -7,8 +7,8 @@ const userAuth = async (req,res,next) =>{
     }
 
     try{
-        const decooded = jwt.verify(token,process.env.JWT_SECRET_KEY);
-        req.body.userId = decooded.id;
+        const decoded = jwt.verify(token,process.env.JWT_SECRET_KEY);
+        req.body.userId = decoded.id;
         next();
     }
     catch(err){

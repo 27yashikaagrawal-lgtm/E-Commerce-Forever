@@ -149,7 +149,7 @@ const ShopContextProvider = (props)=>{
         deleivery_fee,
         search,setSearch,showSearch,setShowSearch,
         cartItems,addToCart,getCartCount,updateQuantity,getCartAmount,navigate,
-        backendUrl,token,setToken
+        backendUrl,token,setToken,setCartItems
     }
 
     return (
