@@ -135,12 +135,41 @@ const ShopContextProvider = (props)=>{
     },[])
 
     // if we refresh our page then we should stay logged in 
-    useEffect(()=>{
-        if(!token && localStorage.getItem('token')){
-            setToken(localStorage.getItem('token'));
-            getUserCart(localStorage.getItem('token'));
-        }
-    },[token]);
+    // useEffect(()=>{
+    //     if(!token && localStorage.getItem('token')){
+    //         setToken(localStorage.getItem('token'));
+    //         getUserCart(localStorage.getItem('token'));
+    //     }
+    // },[token]);
+
+
+    useEffect(() => {
+  const storedToken = localStorage.getItem("token");
+  if (!storedToken) return;
+
+  const verifyUser = async () => {
+    try {
+      const res = await axios.post(
+        backendUrl + "/api/user/verify",
+        {},
+        { headers: { token: storedToken } }
+      );
+
+      if (res.data.success) {
+        setToken(storedToken);
+        getUserCart(storedToken);
+      } else {
+        localStorage.removeItem("token");
+        setToken("");
+      }
+    } catch (err) {
+      localStorage.removeItem("token");
+      setToken("");
+    }
+  };
+
+  verifyUser();
+}, []);
 
     const value = {
         // Add your context values here 
